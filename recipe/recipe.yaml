@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: uiautomation
+  version: "2.0.29"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/u/uiautomation/uiautomation-${{ version }}.tar.gz
+  sha256: 3c169112043ce21065aead1d79c3baebdafc9cf03bd24ded02b2db11d423d88d
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - comtypes >=1.2.1
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - typing
+    - comtypes >=1.2.1
+    - __win
+
+tests:
+  - python:
+      imports:
+        - uiautomation
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Python UIAutomation for Windows
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/yinkaisheng/Python-UIAutomation-for-Windows
+
+extra:
+  recipe-maintainers:
+    - rxm7706
